@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profil Saya di Azure</title>
+<style>
+:root{--bg:#eef4ff;--ink:#10235a;--card:#fff;--acc:#1557d6;--sun:#ffd23f;color-scheme:light}
+body.gelap{--bg:#0d1630;--ink:#e8eeff;--card:#18244a;--acc:#7eaaff;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Verdana,sans-serif}
+main{max-width:760px;margin:auto;padding:20px}
+nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+a{color:var(--acc)}
+h1{font:700 clamp(2.2rem,8vw,4rem)/1.1 Georgia,serif;margin:48px 0 12px}
+h2{font-family:Georgia,serif;margin-top:48px}
+button,input{font:inherit;padding:8px 14px;border-radius:8px;border:2px solid var(--acc)}
+button{background:var(--card);color:var(--ink);cursor:pointer}
+button.aktif{background:var(--sun);color:#10235a}
+input{width:100%;margin-bottom:8px;background:var(--card);color:var(--ink)}
+.item{background:var(--card);border-left:8px solid var(--sun);padding:8px 16px;margin:12px 0}
+#mode{margin-left:auto}
+</style>
+</head>
+<body>
+<main>
+<nav>
+  <a href="#tentang">Tentang</a><a href="#karya">Karya</a><a href="#tamu">Buku tamu</a>
+  <button id="mode">Ganti tema</button>
+</nav>
+
+<h1 id="sapa">Halo!</h1>
+<p>Saya <b>[Nama Kamu]</b>, mahasiswa [Jurusan] di [Kampus]. Website ini berjalan di Microsoft Azure.</p>
+<p id="jam"></p>
+
+<h2 id="tentang">Tentang saya</h2>
+<p>Saya sedang belajar cloud computing dan pengembangan web. [Ceritakan minat dan tujuanmu.]</p>
+
+<h2 id="karya">Karya</h2>
+<p>
+  <button class="f aktif" data-k="semua">Semua</button>
+  <button class="f" data-k="web">Web</button>
+  <button class="f" data-k="desain">Desain</button>
+</p>
+<div class="item" data-k="web"><b>Website profil</b><br>Halaman ini, di-hosting dengan Azure Static Web Apps.</div>
+<div class="item" data-k="desain"><b>Poster kegiatan</b><br>[Ganti dengan karyamu.]</div>
+<div class="item" data-k="web"><b>Aplikasi catatan</b><br>[Ganti dengan karyamu.]</div>
+
+<h2 id="tamu">Buku tamu</h2>
+<form id="form">
+  <input id="nama" placeholder="Nama" aria-label="Nama" required>
+  <input id="pesan" placeholder="Pesan" aria-label="Pesan" required>
+  <button>Kirim pesan</button>
+</form>
+<p><small>Pesan hanya tampil sementara dan hilang saat halaman dimuat ulang.</small></p>
+<div id="daftar"></div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const h = new Date().getHours();
+$('#sapa').textContent = 'Selamat ' + (h < 11 ? 'pagi' : h < 15 ? 'siang' : h < 18 ? 'sore' : 'malam') + '!';
+const tik = () => $('#jam').textContent = 'Waktu sekarang: ' + new Date().toLocaleTimeString('id-ID');
+tik(); setInterval(tik, 1000);
+$('#mode').onclick = () => document.body.classList.toggle('gelap');
+document.querySelectorAll('.f').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.f').forEach(x => x.classList.toggle('aktif', x === b));
+  document.querySelectorAll('.item').forEach(i => i.hidden = b.dataset.k !== 'semua' && i.dataset.k !== b.dataset.k);
+});
+$('#form').onsubmit = e => {
+  e.preventDefault();
+  const d = document.createElement('div');
+  d.className = 'item';
+  d.textContent = $('#nama').value + ': ' + $('#pesan').value;
+  $('#daftar').prepend(d);
+  e.target.reset();
+};
+</script>
+</body>
+</html>
